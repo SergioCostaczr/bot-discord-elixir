@@ -12,9 +12,6 @@ defmodule MeuBot.Consumer do
     end
   end
 
-  # ignora qualquer outro evento do discord
-  def handle_event(_event), do: :ignore
-
   # Roteamento via Pattern Matching em cláusulas de função
 
   defp executar_comando({"!conselho", ""}, _msg) do
