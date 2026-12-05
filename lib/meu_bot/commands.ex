@@ -33,6 +33,21 @@ defmodule MeuBot.Commands do
     end
   end
 
+  def curiosidade(cidade) do
+    nominatim_url =
+      "https://nominatim.openstreetmap.org/search?q=#{URI.encode(cidade)}&format=json&limit=1&accept-language=pt"
+
+    with {:ok, [%{"name" => nome_oficial, "display_name" => local} | _]} <-
+           get_json(nominatim_url),
+         titulo = nome_oficial |> String.replace(" ", "_") |> URI.encode(),
+         wiki_url = "https://pt.wikipedia.org/api/rest_v1/page/summary/#{titulo}",
+         {:ok, %{"extract" => resumo}} <- get_json(wiki_url) do
+      "#{local}\n\n#{resumo}"
+    else
+      _ -> "Nao encontrei curiosidades para #{cidade}."
+    end
+  end
+
   def lembrar(user_id, :listar) do
     case MeuBot.Store.listar(user_id) do
       [] -> "Voce ainda nao tem anotacoes salvas."

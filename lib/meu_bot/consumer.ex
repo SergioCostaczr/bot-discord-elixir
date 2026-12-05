@@ -17,8 +17,35 @@ defmodule MeuBot.Consumer do
 
   # Roteamento via Pattern Matching em cláusulas de função
 
+  defp executar_comando({"!conselho", ""}, _msg) do
+    MeuBot.Commands.conselho()
+  end
+
+  defp executar_comando({"!clima", ""}, _msg) do
+    "Use: !clima <cidade>"
+  end
+
+  defp executar_comando({"!clima", cidade}, _msg) do
+    MeuBot.Commands.clima(cidade)
+  end
+
+  defp executar_comando({"!conv", args}, _msg) do
+    case String.split(args) do
+      [valor, de, para] -> MeuBot.Commands.converter(valor, de, para)
+      _ -> "Use: !conv <valor> <de> <para> (ex: !conv 100 USD BRL)"
+    end
+  end
+
+  defp executar_comando({"!curiosidade", ""}, _msg) do
+    "Use: !curiosidade <cidade>"
+  end
+
+  defp executar_comando({"!curiosidade", cidade}, _msg) do
+    MeuBot.Commands.curiosidade(cidade)
+  end
+
   defp executar_comando({"!lembrar", ""}, _msg) do
-    "Use: `!lembrar <texto>`"
+    "Use: !lembrar <texto>"
   end
 
   defp executar_comando({"!lembrar", texto}, msg) do
