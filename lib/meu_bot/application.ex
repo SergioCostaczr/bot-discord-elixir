@@ -10,7 +10,8 @@ defmodule MeuBot.Application do
     children = [
       # Starts a worker by calling: MeuBot.Worker.start_link(arg)
       # {MeuBot.Worker, arg}
-      MeuBot.Store
+      MeuBot.Store,
+      MeuBot.Consumer
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
